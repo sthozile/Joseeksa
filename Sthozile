@@ -1,0 +1,47 @@
+
+<h1>JobSeekers Hub SA</h1>
+
+<h2>Post a Job</h2>
+<input id="title" placeholder="Job Title"><br><br>
+<input id="company" placeholder="Company"><br><br>
+<input id="location" placeholder="Location"><br><br>
+<button onclick="addJob()">Add Job</button>
+
+<h2>Available Jobs</h2>
+<div id="jobs"></div>
+
+<hr>
+
+<h2>Sponsored Ad</h2>
+<div class="ad">
+  <strong>Sponsored</strong>
+  <h4>Truck Driver Needed</h4>
+  <p>Logistics SA - Durban</p>
+  <button>View Job</button>
+</div>
+
+<script>
+function addJob() {
+  var title = document.getElementById("title").value;
+  var company = document.getElementById("company").value;
+  var location = document.getElementById("location").value;
+
+  if(title=="" || company=="" || location==""){
+    alert("Fill all fields");
+    return;
+  }
+
+  var jobDiv = document.createElement("div");
+  jobDiv.className="job";
+  jobDiv.innerHTML = "<h4>"+title+"</h4><p>"+company+"</p><p>"+location+"</p><button>Apply</button>";
+
+  document.getElementById("jobs").appendChild(jobDiv);
+
+  document.getElementById("title").value="";
+  document.getElementById("company").value="";
+  document.getElementById("location").value="";
+}
+</script>
+
+</body>
+</html
